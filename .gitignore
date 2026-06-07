@@ -1,0 +1,12 @@
+vendor/
+node_modules/
+*.log
+*.cache
+Thumbs.db
+.DS_Store
+.env
+.idea/
+.vscode/
+*.bak
+*.tmp
+*.zip
