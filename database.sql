@@ -84,6 +84,25 @@ CREATE TABLE message_contact (
     statut           ENUM('non_lu','lu') NOT NULL DEFAULT 'non_lu'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ------------------------------------------------------------
+--  TABLE : reservation_visite
+-- ------------------------------------------------------------
+CREATE TABLE reservation_visite (
+    id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    bien_id        INT UNSIGNED NOT NULL,
+    nom            VARCHAR(120) NOT NULL,
+    email          VARCHAR(180) NOT NULL,
+    telephone      VARCHAR(30) NOT NULL,
+    date_visite    DATE NOT NULL,
+    message        TEXT NULL,
+    statut         ENUM('en_attente','confirmee','annulee') NOT NULL DEFAULT 'en_attente',
+    date_creation  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_reservation_bien
+        FOREIGN KEY (bien_id) REFERENCES bien(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================
 --  FIN DU SCRIPT
 -- ============================================================

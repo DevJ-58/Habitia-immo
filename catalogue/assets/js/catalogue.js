@@ -90,6 +90,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  const reservationForm = document.getElementById('form-reservation');
+  const reservationFeedback = document.getElementById('resa-feedback');
+  const tabButtons = document.querySelectorAll('.modal-tabs .modal-tab');
+
+  if (tabButtons.length) {
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveTab('tab-' + btn.dataset.tab);
+      });
+    });
+  }
+
   if (commentForm) {
     commentForm.addEventListener('submit', async function (event) {
       event.preventDefault();
@@ -109,6 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
           commentFeedback.classList.add('success');
           commentFeedback.textContent = data.message;
           commentForm.reset();
+          syncResaBienId(document.getElementById('comment-bien-id').value);
         } else {
           commentFeedback.classList.add('error');
           commentFeedback.textContent = data.message;
@@ -119,7 +132,62 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+  if (reservationForm) {
+    reservationForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      reservationFeedback.className = 'comment-feedback';
+      reservationFeedback.textContent = '';
+
+      const formData = new FormData(reservationForm);
+
+      try {
+        const response = await fetch('includes/traitement_reservation.php', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          reservationFeedback.classList.add('success');
+          reservationFeedback.textContent = data.message;
+          reservationForm.reset();
+          syncResaBienId(document.getElementById('resa-bien-id').value);
+          setActiveTab('tab-details');
+        } else {
+          reservationFeedback.classList.add('error');
+          reservationFeedback.textContent = data.message;
+        }
+      } catch (error) {
+        reservationFeedback.classList.add('error');
+        reservationFeedback.textContent = 'Une erreur est survenue. Veuillez réessayer.';
+      }
+    });
+  }
 });
+
+let currentBienId = null;
+
+function setActiveTab(targetId) {
+  document.querySelectorAll('.modal-tabs .modal-tab').forEach((btn) => {
+    btn.classList.toggle('active', 'tab-' + btn.dataset.tab === targetId);
+  });
+  document.querySelectorAll('.modal-tab-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.id === targetId);
+  });
+}
+
+function syncResaBienId(id) {
+  currentBienId = id;
+  const commentBienId = document.getElementById('comment-bien-id');
+  const reservationBienId = document.getElementById('resa-bien-id');
+  if (commentBienId) {
+    commentBienId.value = id;
+  }
+  if (reservationBienId) {
+    reservationBienId.value = id;
+  }
+}
 
 function ouvrirModal(id) {
   fetch('includes/charger_bien.php?id=' + id)
@@ -249,8 +317,9 @@ function ouvrirModal(id) {
         commentsList.innerHTML = '<p class="no-comments">Aucun commentaire pour ce bien.</p>';
       }
 
-      // ID bien dans le formulaire
-      document.getElementById('comment-bien-id').value = id;
+      // ID bien dans les formulaires
+      syncResaBienId(id);
+      setActiveTab('tab-details');
 
       // Afficher la modale
       const modal = document.getElementById('modal-bien');

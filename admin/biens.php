@@ -65,7 +65,7 @@ try {
                                     <td><?php echo htmlspecialchars($bien['titre']); ?></td>
                                     <td><?php echo htmlspecialchars($bien['type_bien']); ?></td>
                                     <td><?php echo htmlspecialchars($bien['localisation']); ?></td>
-                                    <td><?php echo number_format($bien['prix'], 2, ',', ' '); ?> €</td>
+                                    <td><?php echo number_format($bien['prix'], 2, ',', ' '); ?> fcfa</td>
                                     <td><span class="badge <?php echo $bien['statut']; ?>"><?php echo ucfirst($bien['statut']); ?></span></td>
                                     <td><?php echo date('d/m/Y', strtotime($bien['date_creation'])); ?></td>
                                     <td>

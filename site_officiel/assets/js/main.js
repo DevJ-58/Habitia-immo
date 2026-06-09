@@ -149,3 +149,36 @@ document.addEventListener('DOMContentLoaded', () => {
     autoPlay();
   })();
 });
+
+/* ── Services : accordion fluid ────────────────────── */
+(function () {
+  var strips = document.querySelectorAll('.sf-strip');
+  if (!strips.length) return;
+
+  /* Hover : ouvre la strip survolée, ferme les autres */
+  strips.forEach(function (strip) {
+    strip.addEventListener('mouseenter', function () {
+      strips.forEach(function (s) { s.classList.remove('sf-open'); });
+      strip.classList.add('sf-open');
+    });
+    strip.addEventListener('mouseleave', function () {
+      /* Ne ferme pas immédiatement : laisse l'observer gérer */
+    });
+  });
+
+  /* Scroll : ouvre la strip visible au centre du viewport */
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('sf-open');
+      } else {
+        /* Ferme seulement si aucune souris dessus */
+        if (!entry.target.matches(':hover')) {
+          entry.target.classList.remove('sf-open');
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+
+  strips.forEach(function (strip) { obs.observe(strip); });
+})();

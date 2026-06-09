@@ -60,7 +60,7 @@ require_once __DIR__ . '/includes/init.php';
 <!-- ══════════════════════════════════════════════════════════
      HERO
 ══════════════════════════════════════════════════════════ -->
-<section id="hero" style="background: linear-gradient(rgba(245,237,224,0.82), rgba(232,213,183,0.75)), url('assets/bg.jpg') center center / cover no-repeat;">
+<section id="hero">
   <div class="container">
     <div class="hero-inner">
 
@@ -106,54 +106,38 @@ require_once __DIR__ . '/includes/init.php';
         </div>
       </div>
 
-      <!-- Visuel -->
-      <div class="hero-visual reveal">
-        <div class="hero-carousel-wrapper reveal">
-          <div class="hero-carousel" id="heroCarousel">
-            <div class="hero-carousel-track" id="carouselTrack">
-              <div class="hero-carousel-slide active">
-                <img src="assets/carroussel1.jpg" alt="Bien immobilier 1" />
-              </div>
-              <div class="hero-carousel-slide">
-                <img src="assets/carroussel2.jpg" alt="Bien immobilier 2" />
-              </div>
-              <div class="hero-carousel-slide">
-                <img src="assets/carroussel3.jpg" alt="Bien immobilier 3" />
-              </div>
-              <div class="hero-carousel-slide">
-                <img src="assets/carroussel4.jpg" alt="Bien immobilier 4" />
-              </div>
-            </div>
-            <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Image précédente">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Image suivante">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
-                <path d="M9 18l6-6-6-6"/>
-              </svg>
-            </button>
+      <div class="hero-center reveal">
+        <div class="hero-center-wrap">
+          <img src="assets/hero_img.jpg" alt="Villa prestige Habitia Immobilier" class="hero-center-img" />
+          <div class="hero-center-badge">
+            <span class="hero-center-badge-dot"></span>
+            Prestige
           </div>
-          <div class="carousel-dots" id="carouselDots">
-            <span class="carousel-dot active" data-index="0"></span>
-            <span class="carousel-dot" data-index="1"></span>
-            <span class="carousel-dot" data-index="2"></span>
-            <span class="carousel-dot" data-index="3"></span>
-          </div>
-          <div class="carousel-counter">
-            <span id="carouselCurrent">1</span> / <span>4</span>
-          </div>
+          <div class="hero-center-tag">Villa · Appartement · Terrain</div>
         </div>
-        
-        <div class="hero-card-badge">
-          <div class="hero-card-badge-inner">
-            <span class="dot"></span>
-            <div>
-              <strong style="font-size:0.95rem; color:var(--marron-profond); display:block;">Biens disponibles</strong>
-              <span style="color:var(--gris-soft); font-size:0.8rem;">Mis à jour en temps réel</span>
-            </div>
-          </div>
+      </div>
+
+      <div class="hero-deco-right reveal">
+        <div class="hdr-item" style="--r:-2deg; --dur:7s; --delay:0s;">
+          <span class="hdr-label">Gamme de prix</span>
+          <span class="hdr-price-value">15 M — 250 M</span>
+          <span class="hdr-price-sub">FCFA · Selon le type de bien</span>
+        </div>
+
+        <div class="hdr-item" style="--r:2deg; --dur:6.8s; --delay:0.8s;">
+          <span class="hdr-label">Localisation</span>
+          <span class="hdr-pill">Yamoussoukro · Abidjan</span>
+        </div>
+
+        <div class="hdr-item" style="--r:-1.5deg; --dur:7.4s; --delay:1.6s;">
+          <span class="hdr-label">Biens disponibles</span>
+          <span class="hdr-price-value">Mis à jour en temps réel</span>
+        </div>
+
+        <div class="hdr-item" style="--r:1.5deg; --dur:8.2s; --delay:2.4s;">
+          <span class="hdr-rating-stars">★★★★★</span>
+          <span class="hdr-rating-val">4.9 / 5</span>
+          <span class="hdr-rating-sub">98% clients satisfaits</span>
         </div>
       </div>
 
@@ -162,155 +146,208 @@ require_once __DIR__ . '/includes/init.php';
 </section>
 
 
-<!-- ══════════════════════════════════════════════════════════
-     SERVICES
-══════════════════════════════════════════════════════════ -->
 <section id="services">
   <div class="container">
     <span class="badge">Ce que nous faisons</span>
     <h2 class="section-titre reveal">Nos services</h2>
     <p class="section-sous-titre reveal">De la recherche à la remise des clés, nous gérons tout pour vous.</p>
+  </div>
 
-    <div class="services-cascade">
-      <div class="sc-spine"></div>
+  <div class="sf-list">
 
-      <!-- Carte 1 — Gauche -->
-      <div class="glass-card sc-card sc-left reveal">
-        <span class="sc-num" aria-hidden="true">01</span>
-        <div class="sc-connector"></div>
-        <div class="sc-node"></div>
-        <div class="sc-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 9.5L12 2l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-          </svg>
-        </div>
-        <div class="sc-label">Service 01</div>
-        <h3>Vente de biens</h3>
-        <div class="sc-divider"></div>
-        <p>Maisons, terrains, appartements et villas : nous vous aidons à trouver le bien qui correspond parfaitement à vos attentes et à votre budget.</p>
+    <!-- Strip 1 — titre à DROITE -->
+    <div class="sf-strip sf-odd" data-sf="0">
+      <div class="sf-header">
+        <span class="sf-num">01</span>
+        <h3 class="sf-title">Vente de biens</h3>
       </div>
-
-      <div class="sc-spacer"></div>
-
-      <!-- Carte 2 — Droite -->
-      <div class="glass-card sc-card sc-right reveal">
-        <span class="sc-num" aria-hidden="true">02</span>
-        <div class="sc-connector"></div>
-        <div class="sc-node"></div>
-        <div class="sc-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-          </svg>
+      <div class="sf-body">
+        <div class="sf-body-inner">
+          <div class="sf-body-text">
+            <div class="sf-body-divider"></div>
+            <p>Maisons, terrains, appartements et villas : nous vous aidons à trouver le bien qui correspond parfaitement à vos attentes et à votre budget.</p>
+          </div>
+          <div class="sf-body-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9.5L12 2l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+            </svg>
+          </div>
         </div>
-        <div class="sc-label">Service 02</div>
-        <h3>Gestion locative</h3>
-        <div class="sc-divider"></div>
-        <p>Nous prenons en charge la gestion complète de vos biens en location : sélection des locataires, suivi des loyers et entretien du bien.</p>
       </div>
-
-      <div class="sc-spacer"></div>
-
-      <!-- Carte 3 — Gauche -->
-      <div class="glass-card sc-card sc-left reveal">
-        <span class="sc-num" aria-hidden="true">03</span>
-        <div class="sc-connector"></div>
-        <div class="sc-node"></div>
-        <div class="sc-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-          </svg>
-        </div>
-        <div class="sc-label">Service 03</div>
-        <h3>Estimation immobilière</h3>
-        <div class="sc-divider"></div>
-        <p>Une évaluation précise et professionnelle de votre bien, basée sur l'analyse du marché local et l'état général de la propriété.</p>
-      </div>
-
-      <div class="sc-spacer"></div>
-
-      <!-- Carte 4 — Droite -->
-      <div class="glass-card sc-card sc-right reveal">
-        <span class="sc-num" aria-hidden="true">04</span>
-        <div class="sc-connector"></div>
-        <div class="sc-node"></div>
-        <div class="sc-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-          </svg>
-        </div>
-        <div class="sc-label">Service 04</div>
-        <h3>Accompagnement personnalisé</h3>
-        <div class="sc-divider"></div>
-        <p>Un conseiller dédié vous guide à chaque étape, de la première visite jusqu'à la signature, pour une transaction sereine et sécurisée.</p>
-      </div>
-
     </div>
+
+    <!-- Strip 2 — titre à GAUCHE -->
+    <div class="sf-strip sf-even" data-sf="1">
+      <div class="sf-header">
+        <h3 class="sf-title">Gestion locative</h3>
+        <span class="sf-num">02</span>
+      </div>
+      <div class="sf-body">
+        <div class="sf-body-inner">
+          <div class="sf-body-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <div class="sf-body-text">
+            <div class="sf-body-divider"></div>
+            <p>Nous prenons en charge la gestion complète de vos biens en location : sélection des locataires, suivi des loyers et entretien du bien.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strip 3 — titre à DROITE -->
+    <div class="sf-strip sf-odd" data-sf="2">
+      <div class="sf-header">
+        <span class="sf-num">03</span>
+        <h3 class="sf-title">Estimation immobilière</h3>
+      </div>
+      <div class="sf-body">
+        <div class="sf-body-inner">
+          <div class="sf-body-text">
+            <div class="sf-body-divider"></div>
+            <p>Une évaluation précise et professionnelle de votre bien, basée sur l'analyse du marché local et l'état général de la propriété.</p>
+          </div>
+          <div class="sf-body-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strip 4 — titre à GAUCHE -->
+    <div class="sf-strip sf-even" data-sf="3">
+      <div class="sf-header">
+        <h3 class="sf-title">Accompagnement personnalisé</h3>
+        <span class="sf-num">04</span>
+      </div>
+      <div class="sf-body">
+        <div class="sf-body-inner">
+          <div class="sf-body-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <div class="sf-body-text">
+            <div class="sf-body-divider"></div>
+            <p>Un conseiller dédié vous guide à chaque étape, de la première visite jusqu'à la signature, pour une transaction sereine et sécurisée.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
+
 
 
 <!-- ══════════════════════════════════════════════════════════
      À PROPOS
 ══════════════════════════════════════════════════════════ -->
 <section id="a-propos">
-  <div class="container">
-    <div class="apropos-inner">
+  <div class="apropos-layout">
 
-      <!-- Visuel abstrait -->
-      <div class="apropos-visuel reveal">
-        <img src="assets/who.jpg" alt="Notre équipe" class="apropos-photo" />
+    <!-- Colonne gauche : image + badge flottant -->
+    <div class="apropos-left reveal">
+      <div class="apropos-img-wrap">
+        <img src="assets/who.jpg" alt="L'équipe Habitia Immobilier" class="apropos-img" />
+        <!-- Badge flottant années expérience -->
+        <div class="apropos-float-badge">
+          <span class="apropos-float-num">8</span>
+          <span class="apropos-float-text">ans<br>d'expertise</span>
+        </div>
+        <!-- Tag flottant bas -->
+        <div class="apropos-float-tag">
+          <span class="apropos-float-dot"></span>
+          Yamoussoukro · Côte d'Ivoire
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne droite : texte éditorial -->
+    <div class="apropos-right">
+
+      <div class="apropos-eyebrow reveal">
+        <span class="badge">Qui sommes-nous</span>
       </div>
 
-      <!-- Texte -->
-      <div class="apropos-texte">
-        <span class="badge">Qui sommes-nous</span>
-        <h2 class="section-titre reveal">Une agence à votre service depuis 2016</h2>
-        <p class="section-sous-titre reveal">
-          Habitia Immobilier est née de la conviction que chaque personne mérite un accompagnement
-          humain et professionnel dans son projet immobilier.
-        </p>
+      <h2 class="apropos-title reveal">
+        Une agence<br>
+        <em>humaine</em> &amp;<br>
+        professionnelle
+      </h2>
 
-        <ul class="apropos-liste">
-          <li class="apropos-item reveal">
-            <div class="apropos-item-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 13l4 4L19 7"/>
-              </svg>
-            </div>
-            <p>Une équipe de conseillers expérimentés, disponibles et à l'écoute de vos besoins.</p>
-          </li>
-          <li class="apropos-item reveal">
-            <div class="apropos-item-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 13l4 4L19 7"/>
-              </svg>
-            </div>
-            <p>Un catalogue mis à jour régulièrement avec des biens vérifiés et référencés localement.</p>
-          </li>
-          <li class="apropos-item reveal">
-            <div class="apropos-item-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 13l4 4L19 7"/>
-              </svg>
-            </div>
-            <p>Une transparence totale sur les prix, les conditions et les démarches administratives.</p>
-          </li>
-          <li class="apropos-item reveal">
-            <div class="apropos-item-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 13l4 4L19 7"/>
-              </svg>
-            </div>
-            <p>Un suivi après-vente pour que votre installation se passe dans les meilleures conditions.</p>
-          </li>
-        </ul>
+      <p class="apropos-intro reveal">
+        Habitia Immobilier est née de la conviction que chaque personne mérite
+        un accompagnement sincère dans son projet immobilier — de la recherche
+        jusqu'à la remise des clés.
+      </p>
 
-        <a href="../catalogue/index.php" class="btn btn-primary reveal">
-          Découvrir nos biens disponibles →
+      <!-- Points forts en grille 2x2 -->
+      <div class="apropos-points reveal">
+        <div class="apropos-point">
+          <div class="apropos-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Équipe expérimentée</strong>
+            <p>Conseillers disponibles et à l'écoute de chaque besoin.</p>
+          </div>
+        </div>
+        <div class="apropos-point">
+          <div class="apropos-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Catalogue vérifié</strong>
+            <p>Biens référencés localement, mis à jour en temps réel.</p>
+          </div>
+        </div>
+        <div class="apropos-point">
+          <div class="apropos-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Transparence totale</strong>
+            <p>Prix, conditions et démarches sans surprise.</p>
+          </div>
+        </div>
+        <div class="apropos-point">
+          <div class="apropos-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <path d="M22 4L12 14.01l-3-3"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Suivi après-vente</strong>
+            <p>Accompagnement jusqu'à votre installation complète.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="apropos-cta reveal">
+        <a href="../catalogue/index.php" class="btn btn-primary">
+          Découvrir nos biens →
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          Nous contacter
         </a>
       </div>
 
     </div>
+
   </div>
 </section>
 
@@ -319,28 +356,64 @@ require_once __DIR__ . '/includes/init.php';
      CHIFFRES CLÉS
 ══════════════════════════════════════════════════════════ -->
 <section id="chiffres">
+  <div class="chiffres-bg-overlay"></div>
   <div class="container">
-    <span class="badge">En chiffres</span>
-    <h2 class="section-titre reveal">Notre bilan</h2>
-    <p class="section-sous-titre reveal">Des résultats qui parlent d'eux-mêmes.</p>
+    <div class="chiffres-header">
+      <span class="badge chiffres-badge">En chiffres</span>
+      <p class="chiffres-headline">Des résultats<br>qui parlent.</p>
+    </div>
+    <div class="chiffres-frise">
 
-    <div class="chiffres-grid">
-      <div class="glass-card chiffre-card reveal">
-        <strong class="valeur"><span data-count="120" data-suffix="+">0</span></strong>
-        <span class="label">Biens vendus</span>
+      <div class="chiffre-item reveal">
+        <span class="chiffre-valeur">
+          <span data-count="120" data-suffix="">0</span>
+          <sup class="chiffre-sup">+</sup>
+        </span>
+        <div class="chiffre-meta">
+          <span class="chiffre-label">Biens vendus</span>
+          <span class="chiffre-sub">depuis 2016</span>
+        </div>
       </div>
-      <div class="glass-card chiffre-card reveal">
-        <strong class="valeur"><span data-count="8" data-suffix=" ans">0</span></strong>
-        <span class="label">D'expérience</span>
+
+      <div class="chiffre-sep"></div>
+
+      <div class="chiffre-item reveal">
+        <span class="chiffre-valeur">
+          <span data-count="8" data-suffix="">0</span>
+          <sup class="chiffre-sup">ans</sup>
+        </span>
+        <div class="chiffre-meta">
+          <span class="chiffre-label">D'expérience</span>
+          <span class="chiffre-sub">sur le marché local</span>
+        </div>
       </div>
-      <div class="glass-card chiffre-card reveal">
-        <strong class="valeur"><span data-count="350" data-suffix="+">0</span></strong>
-        <span class="label">Clients accompagnés</span>
+
+      <div class="chiffre-sep"></div>
+
+      <div class="chiffre-item reveal">
+        <span class="chiffre-valeur">
+          <span data-count="350" data-suffix="">0</span>
+          <sup class="chiffre-sup">+</sup>
+        </span>
+        <div class="chiffre-meta">
+          <span class="chiffre-label">Clients accompagnés</span>
+          <span class="chiffre-sub">achat · vente · location</span>
+        </div>
       </div>
-      <div class="glass-card chiffre-card reveal">
-        <strong class="valeur"><span data-count="98" data-suffix="%">0</span></strong>
-        <span class="label">Taux de satisfaction</span>
+
+      <div class="chiffre-sep"></div>
+
+      <div class="chiffre-item reveal">
+        <span class="chiffre-valeur">
+          <span data-count="98" data-suffix="">0</span>
+          <sup class="chiffre-sup">%</sup>
+        </span>
+        <div class="chiffre-meta">
+          <span class="chiffre-label">Satisfaction client</span>
+          <span class="chiffre-sub">évalué par nos clients</span>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -351,52 +424,89 @@ require_once __DIR__ . '/includes/init.php';
 ══════════════════════════════════════════════════════════ -->
 <?php
 $apercuStmt = $pdo->prepare(
-    'SELECT bien.*, (SELECT chemin_fichier FROM photo WHERE bien_id = bien.id ORDER BY ordre ASC LIMIT 1) AS photo_principale FROM bien WHERE statut = :statut ORDER BY date_creation DESC LIMIT 3'
+    'SELECT bien.*, 
+     (SELECT chemin_fichier FROM photo WHERE bien_id = bien.id ORDER BY ordre ASC LIMIT 1) AS photo_principale 
+     FROM bien WHERE statut = "disponible" ORDER BY date_creation DESC LIMIT 10'
 );
-$apercuStmt->execute([':statut' => 'disponible']);
+$apercuStmt->execute();
 $apercuBiens = $apercuStmt->fetchAll();
 ?>
+
 <section id="apercu-biens">
   <div class="container">
-    <span class="badge">Aperçu</span>
-    <h2 class="section-titre">Quelques biens disponibles</h2>
-    <p class="section-sous-titre">Un avant-goût de notre catalogue. Cliquez sur un bien pour découvrir le catalogue complet.</p>
+    <div class="apercu-header">
+      <div>
+        <span class="badge">Aperçu</span>
+        <h2 class="section-titre">Quelques biens disponibles</h2>
+        <p class="section-sous-titre">
+          Survolez un bien pour en voir les détails. Cliquez pour accéder au catalogue complet.
+        </p>
+      </div>
+      <a href="../catalogue/index.php" class="btn btn-outline apercu-header-btn">
+        Voir tous les biens →
+      </a>
+    </div>
+  </div>
 
-    <?php if (!empty($apercuBiens)): ?>
-      <div class="apercu-grid">
-        <?php foreach ($apercuBiens as $bien): ?>
-          <a href="../catalogue/index.php" class="apercu-card glass-card">
-            <div class="apercu-card-photo">
-              <?php if ($bien['photo_principale']): ?>
-                <img src="../uploads/<?= htmlspecialchars($bien['photo_principale']) ?>" alt="<?= htmlspecialchars($bien['titre']) ?>" />
-              <?php else: ?>
-                <div class="apercu-card-placeholder">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
-                    <path d="M3 9.5L12 2l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-                  </svg>
-                </div>
-              <?php endif; ?>
-            </div>
-            <div class="apercu-card-body">
-              <span class="badge"><?= htmlspecialchars($bien['type_bien']) ?></span>
-              <h3><?= htmlspecialchars($bien['titre']) ?></h3>
-              <p class="apercu-localisation"><?= htmlspecialchars($bien['localisation']) ?></p>
-              <p class="apercu-prix"><?= number_format($bien['prix'], 0, ',', ' ') ?> FCFA</p>
-              <span class="statut-badge statut-<?= $bien['statut'] ?>">
+  <?php if (!empty($apercuBiens)): ?>
+  <div class="apercu-masonry" id="apercu-masonry">
+    <?php foreach ($apercuBiens as $index => $bien): ?>
+      <a href="../catalogue/index.php"
+         class="apercu-masonry-item"
+         data-index="<?= $index ?>">
+
+        <?php if ($bien['photo_principale']): ?>
+          <img
+            src="../uploads/<?= htmlspecialchars($bien['photo_principale']) ?>"
+            alt="<?= htmlspecialchars($bien['titre']) ?>"
+            loading="lazy"
+          />
+        <?php else: ?>
+          <div class="apercu-masonry-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="36" height="36">
+              <path d="M3 9.5L12 2l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+            </svg>
+          </div>
+        <?php endif; ?>
+
+        <div class="apercu-masonry-overlay">
+          <div class="apercu-masonry-info">
+            <div class="apercu-masonry-top">
+              <span class="apercu-masonry-type"><?= htmlspecialchars($bien['type_bien']) ?></span>
+              <span class="apercu-masonry-statut apercu-statut-<?= $bien['statut'] ?>">
                 <?= ucfirst($bien['statut']) ?>
               </span>
             </div>
-          </a>
-        <?php endforeach; ?>
-      </div>
-    <?php else: ?>
-      <p class="section-sous-titre">Aucun bien disponible pour le moment.</p>
-    <?php endif; ?>
+            <h3 class="apercu-masonry-titre"><?= htmlspecialchars($bien['titre']) ?></h3>
+            <div class="apercu-masonry-bottom">
+              <span class="apercu-masonry-loc">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11">
+                  <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 13 8 13s8-7.75 8-13c0-4.42-3.58-8-8-8zm0 11c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/>
+                </svg>
+                <?= htmlspecialchars($bien['localisation']) ?>
+              </span>
+              <span class="apercu-masonry-prix">
+                <?= number_format($bien['prix'], 0, ',', ' ') ?> FCFA
+              </span>
+            </div>
+          </div>
+        </div>
 
-    <div class="cta-actions">
-      <a href="../catalogue/index.php" class="btn btn-primary">Voir tous les biens →</a>
-    </div>
+      </a>
+    <?php endforeach; ?>
   </div>
+
+  <div class="apercu-footer-cta">
+    <a href="../catalogue/index.php" class="btn btn-primary">
+      Explorer tout le catalogue →
+    </a>
+  </div>
+
+  <?php else: ?>
+  <div class="container">
+    <p class="apercu-vide">Aucun bien disponible pour le moment.</p>
+  </div>
+  <?php endif; ?>
 </section>
 
 

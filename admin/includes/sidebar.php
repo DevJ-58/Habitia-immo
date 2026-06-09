@@ -39,6 +39,13 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </svg>
             Messages
         </a>
+        <a href="reservations.php" class="<?php echo ($current_page === 'reservations.php') ? 'active' : ''; ?>">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                <path d="M7 9h10M7 13h10M7 17h4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Reservations
+        </a>
         <a href="compte.php" class="<?php echo ($current_page === 'compte.php') ? 'active' : ''; ?>">
             <svg viewBox="0 0 24 24">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>

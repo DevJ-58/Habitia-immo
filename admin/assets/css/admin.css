@@ -396,6 +396,103 @@ body::before {
     object-fit: cover;
 }
 
+    .page-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .page-header h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.55rem;
+        color: var(--marron-profond);
+    }
+
+    .page-header p {
+        margin: 0;
+        color: var(--gris-texte);
+        max-width: 680px;
+        line-height: 1.6;
+    }
+
+    .admin-alert {
+        margin-bottom: 1.25rem;
+        padding: 1rem 1.25rem;
+        border-radius: 16px;
+        border: 1px solid transparent;
+        font-weight: 600;
+    }
+
+    .admin-alert.success {
+        background: rgba(76, 175, 80, 0.12);
+        border-color: rgba(76, 175, 80, 0.2);
+        color: #2e7d32;
+    }
+
+    .admin-alert.error {
+        background: rgba(211, 47, 47, 0.10);
+        border-color: rgba(211, 47, 47, 0.2);
+        color: #c62828;
+    }
+
+    .action-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .action-form .status-select {
+        min-width: 160px;
+        max-width: 220px;
+        width: 100%;
+        padding: 0.75rem 0.9rem;
+        border-radius: 12px;
+        border: 1px solid rgba(139, 94, 60, 0.2);
+        background: #fff;
+        color: var(--marron-profond);
+        font-size: 0.92rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .action-form .status-select:focus {
+        outline: none;
+        border-color: var(--marron-moyen);
+        box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.12);
+    }
+
+    .btn-secondary,
+    .btn.secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.78rem 1rem;
+        min-height: 44px;
+        border-radius: 12px;
+        background: rgba(139, 94, 60, 0.10);
+        color: var(--marron-profond);
+        border: 1px solid rgba(139, 94, 60, 0.2);
+        transition: all 0.2s;
+        font-size: 0.92rem;
+    }
+
+    .btn-secondary:hover,
+    .btn.secondary:hover {
+        background: rgba(139, 94, 60, 0.18);
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 760px) {
+        .action-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .action-form .status-select,
+        .btn-secondary,
+        .btn.secondary {
+            width: 100%;
+        }
+    }
+
 /* ACTION BUTTONS */
 .btn-action {
     display: inline-flex;

@@ -409,9 +409,11 @@ textarea {
 
 /* ── Sidebar gauche ───────────────────────── */
 .catalogue-sidebar {
-  position: sticky;
-  top: 80px;
-  height: calc(100vh - 90px);
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 70px);
   overflow-y: auto;
   overflow-x: hidden;
   padding: 1.5rem 1.25rem 2rem;
@@ -533,6 +535,7 @@ textarea {
 
 /* ── Centre ───────────────────────────────── */
 .catalogue-center {
+  grid-column: 2;
   padding: 2rem 2rem 4rem;
   min-width: 0;
 }
@@ -768,7 +771,8 @@ textarea {
 /* Remove old .filter-bar, .page-hero, .catalogue-filters rules */
 .filter-bar, .page-hero, .catalogue-filters { display: none !important; }
 
-/* ══ OVERLAY ══════════════════════════════════════════ */
+/* ══ MODALE REDESIGN ══════════════════════════════════ */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -783,12 +787,10 @@ textarea {
 }
 .modal-overlay.open { display: flex; }
 
-/* ══ BOÎTE ═════════════════════════════════════════════ */
 .modal-box {
   width: 100%;
-  max-width: 860px;
+  max-width: 900px;
   max-height: 90vh;
-  overflow-y: auto;
   border-radius: 24px;
   background: #FDFAF7;
   border: 1px solid rgba(196,154,108,0.20);
@@ -796,27 +798,20 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(196,154,108,0.35) transparent;
-}
-.modal-box::-webkit-scrollbar { width: 4px; }
-.modal-box::-webkit-scrollbar-thumb {
-  background: rgba(196,154,108,0.35);
-  border-radius: 99px;
+  overflow: hidden;
 }
 
-/* ══ FERMER ════════════════════════════════════════════ */
 .modal-close {
   position: absolute;
   top: 1rem;
   right: 1rem;
   z-index: 20;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1.5px solid rgba(196,154,108,0.30);
   background: rgba(255,255,255,0.95);
-  font-size: 1rem;
+  font-size: 1.1rem;
   cursor: pointer;
   color: var(--marron-profond);
   display: flex;
@@ -827,23 +822,27 @@ textarea {
 .modal-close:hover {
   background: var(--marron-profond);
   color: white;
-  border-color: var(--marron-profond);
 }
 
-/* ══ PARTIE HAUTE : galerie + détails ══════════════════ */
-.modal-top {
+/* ── Corps : 2 colonnes ── */
+.modal-body {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  min-height: 360px;
+  grid-template-columns: 420px 1fr;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
 }
 
-/* Galerie */
+/* ── Colonne gauche : galerie ── */
 .modal-gallery {
-  padding: 1.5rem 1rem 1.25rem 1.5rem;
+  padding: 1.5rem 1rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  border-right: 1px solid rgba(196,154,108,0.14);
+  overflow-y: auto;
 }
+
 .modal-main-photo {
   border-radius: 16px;
   overflow: hidden;
@@ -878,9 +877,9 @@ textarea {
   position: absolute;
   bottom: 0.6rem;
   right: 0.6rem;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background: rgba(255,255,255,0.85);
   border: 1px solid rgba(196,154,108,0.28);
   display: flex;
@@ -890,11 +889,8 @@ textarea {
   transition: all 0.2s;
   z-index: 5;
 }
-.modal-zoom-btn:hover {
-  background: var(--marron-profond);
-  border-color: var(--marron-profond);
-}
-.modal-zoom-btn svg { width: 15px; height: 15px; stroke: var(--marron-profond); transition: stroke 0.2s; }
+.modal-zoom-btn:hover { background: var(--marron-profond); }
+.modal-zoom-btn svg { width: 14px; height: 14px; stroke: var(--marron-profond); }
 .modal-zoom-btn:hover svg { stroke: white; }
 
 .modal-thumbnails {
@@ -903,49 +899,59 @@ textarea {
   flex-wrap: wrap;
 }
 .modal-thumbnail {
-  width: 58px;
-  height: 50px;
+  width: 60px;
+  height: 52px;
   border-radius: 9px;
   overflow: hidden;
   cursor: pointer;
   border: 2px solid transparent;
-  opacity: 0.65;
+  opacity: 0.6;
   transition: all 0.2s;
   flex-shrink: 0;
 }
-.modal-thumbnail:hover { opacity: 0.9; transform: translateY(-2px); }
+.modal-thumbnail:hover { opacity: 0.9; }
 .modal-thumbnail.active {
   border-color: var(--marron-profond);
   opacity: 1;
   box-shadow: 0 3px 10px rgba(107,66,38,0.20);
 }
-.modal-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal-thumbnail img { width:100%; height:100%; object-fit:cover; display:block; }
 
-/* Détails */
-.modal-details {
-  padding: 1.5rem 1.5rem 1.25rem 1.25rem;
+/* ── Colonne droite ── */
+.modal-right-col {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  border-left: 1px solid rgba(196,154,108,0.14);
+  overflow: hidden;
+  min-height: 0;
 }
+
+/* Zone méta + titre + prix : fixe, ne scroll pas */
+.modal-right-header {
+  padding: 1.5rem 1.5rem 0 1.25rem;
+  flex-shrink: 0;
+}
+
 .modal-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
   align-items: center;
+  margin-bottom: 0.6rem;
 }
-.modal-details h2 {
-  font-size: 1.35rem;
+
+.modal-right-header h2 {
+  font-size: 1.3rem;
   font-weight: 800;
   color: var(--marron-profond);
-  margin: 0;
+  margin: 0 0 0.4rem;
   line-height: 1.2;
+  padding-right: 2.5rem;
 }
+
 .modal-localisation {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--gris-soft);
-  margin: 0;
+  margin: 0 0 0.75rem;
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -960,43 +966,81 @@ textarea {
   flex-shrink: 0;
 }
 
-/* Bloc prix */
 .modal-prix-bloc {
   background: linear-gradient(135deg, var(--marron-whisper) 0%, rgba(232,213,183,0.35) 100%);
   border: 1px solid rgba(196,154,108,0.22);
   border-radius: 12px;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
 }
 .modal-prix-label {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--gris-soft);
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 .modal-prix {
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 900;
   color: var(--marron-profond);
   margin: 0;
   line-height: 1.1;
 }
 
-/* Description */
+/* Onglets : fixe sous le header */
+.modal-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--marron-pale);
+  padding: 0 1.25rem;
+  flex-shrink: 0;
+}
+.modal-tab {
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.55rem 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--gris-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.modal-tab:hover { color: var(--marron-profond); }
+.modal-tab.active {
+  color: var(--marron-profond);
+  border-bottom-color: var(--marron-profond);
+  font-weight: 700;
+}
+
+/* Panneaux : scrollables */
+.modal-tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.5rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.modal-tab-panel.active { display: flex; }
+
+/* Description dans onglet Détails */
 .modal-description {
   font-size: 0.86rem;
   color: var(--gris-texte);
-  line-height: 1.7;
+  line-height: 1.75;
   margin: 0;
-  padding: 0.7rem 0;
-  border-top: 1px solid rgba(196,154,108,0.13);
-  border-bottom: 1px solid rgba(196,154,108,0.13);
-  flex: 1;
+  white-space: pre-line;
 }
 
-/* Bouton WhatsApp — compact, pas pleine largeur */
+/* Bouton WhatsApp */
 .whatsapp-btn {
   background: linear-gradient(135deg, #25D366, #20c05a);
   color: white;
@@ -1013,56 +1057,69 @@ textarea {
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(37,211,102,0.28);
   align-self: flex-start;
-  margin-top: auto;
+  margin-top: 0.5rem;
 }
 .whatsapp-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(37,211,102,0.38);
 }
-.whatsapp-btn svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+.whatsapp-btn svg { width:18px; height:18px; fill:white; flex-shrink:0; }
 
-/* ══ PARTIE BASSE : commentaires ══════════════════════ */
-.modal-comments {
-  border-top: 1px solid rgba(196,154,108,0.16);
-  background: rgba(245,237,224,0.30);
-  border-radius: 0 0 24px 24px;
-  padding: 1.4rem 1.5rem 1.6rem;
+/* Formulaire réservation */
+.resa-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 0 1.5rem;
+  gap: 0.6rem;
 }
-
-/* Titres colonnes */
-.modal-comments-left-title,
-.modal-comments-right-title {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--marron-profond);
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--marron-pale);
-}
-
-/* Colonne gauche : liste */
-.modal-comments-left {
-  grid-column: 1;
-  grid-row: 1 / 3;
+.resa-field {
   display: flex;
   flex-direction: column;
+  gap: 0.3rem;
 }
+.resa-field label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--marron-profond);
+}
+.resa-field input,
+.resa-field textarea,
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.85);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  color: var(--gris-texte);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+  box-sizing: border-box;
+}
+.resa-field input:focus,
+.resa-field textarea:focus,
+.comment-form input:focus,
+.comment-form textarea:focus {
+  border-color: var(--marron-moyen);
+  box-shadow: 0 0 0 3px rgba(139,94,60,0.09);
+  background: white;
+}
+.resa-submit {
+  font-size: 0.85rem;
+  padding: 0.72rem 1.3rem;
+  align-self: flex-start;
+}
+
+/* Commentaires dans onglet */
 .comment-list {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  overflow-y: auto;
-  max-height: 210px;
-  padding-right: 0.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(196,154,108,0.25) transparent;
-  flex: 1;
+  margin-bottom: 0.75rem;
 }
 .comment-item {
   padding: 0.75rem 0.9rem;
@@ -1092,59 +1149,28 @@ textarea {
   font-style: italic;
 }
 
-/* Colonne droite : formulaire */
-.modal-comments-right {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  display: flex;
-  flex-direction: column;
-  border-left: 1px solid rgba(196,154,108,0.16);
-  padding-left: 1.5rem;
-}
 .comment-form {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
+  gap: 0.55rem;
+  border-top: 1px solid rgba(196,154,108,0.15);
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
 }
 .comment-form .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.28rem;
 }
-.comment-form .form-group span {
-  font-size: 0.72rem;
+.comment-form .form-group span,
+.comment-form label {
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--marron-profond);
 }
-.comment-form input,
-.comment-form textarea {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border: 1.5px solid var(--glass-border);
-  border-radius: 9px;
-  background: rgba(255,255,255,0.85);
-  font-family: var(--font);
-  font-size: 0.85rem;
-  color: var(--gris-texte);
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  resize: none;
-}
-.comment-form input:focus,
-.comment-form textarea:focus {
-  border-color: var(--marron-moyen);
-  box-shadow: 0 0 0 3px rgba(139,94,60,0.09);
-  background: white;
-}
-.comment-form textarea { min-height: 80px; }
-.comment-form .btn {
-  align-self: flex-start;
-  font-size: 0.82rem;
-  padding: 0.65rem 1.3rem;
-}
+
 .comment-feedback {
   font-size: 0.82rem;
   padding: 0.6rem 0.85rem;
@@ -1164,12 +1190,12 @@ textarea {
   border: 1px solid rgba(211,47,47,0.22);
 }
 
-/* ══ VISIONNEUSE PLEIN ÉCRAN ════════════════════════════════ */
+/* ── Lightbox ── */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background: rgba(10, 5, 2, 0.94);
+  background: rgba(10,5,2,0.94);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1238,39 +1264,31 @@ textarea {
   padding: 0.3rem 0.8rem;
   border-radius: 99px;
 }
-
 /* ══ RESPONSIVE MODALE ══════════════════════════════════════ */
 @media (max-width: 768px) {
+  .modal-box { max-height: 96vh; border-radius: 18px; }
   .modal-body {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
+    overflow-y: auto;
+    max-height: calc(96vh - 0px);
   }
   .modal-gallery {
-    grid-column: 1; grid-row: 1;
-    padding: 1.25rem 1.25rem 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(196,154,108,0.14);
+    padding: 1.25rem;
   }
   .modal-main-photo { height: 220px; }
-  .modal-details {
-    grid-column: 1; grid-row: 2;
-    padding: 1.25rem;
-    border-left: none;
-    border-top: 1px solid rgba(196,154,108,0.15);
-  }
-  .modal-comments {
-    grid-column: 1; grid-row: 3;
-    grid-template-columns: 1fr;
-    padding: 1.25rem;
-    border-radius: 0 0 20px 20px;
-  }
-  .modal-box { border-radius: 20px; }
-  .comment-list { max-height: 180px; }
+  .modal-right-col { overflow: visible; }
+  .modal-tab-panel { overflow: visible; }
+  .modal-right-header { padding: 1.25rem 1.25rem 0; }
+  .modal-tabs { padding: 0 1.25rem; }
+  .resa-row { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 0.5rem; }
 }
 
 @media (max-width: 480px) {
-  .modal-overlay { padding: 0.5rem; }
-  .modal-box { max-height: 96vh; border-radius: 16px; }
   .modal-main-photo { height: 185px; }
   .modal-thumbnail { width: 52px; height: 46px; }
-  .modal-prix { font-size: 1.35rem; }
-  .modal-details h2 { font-size: 1.2rem; }
+  .modal-prix { font-size: 1.25rem; }
+  .modal-right-header h2 { font-size: 1.1rem; }
 }

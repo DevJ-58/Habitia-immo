@@ -107,17 +107,17 @@ function statusClass($statut) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/catalogue.css" />
+  <link rel="icon" href="../site_officiel/assets/habitia.PNG" type="image/png" />
+
+
 </head>
 <body>
 <nav id="navbar">
   <div class="container nav-inner">
     <a href="../site_officiel/index.php" class="nav-logo">
-      <div class="nav-logo-icon">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M3 9.5L12 2l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
-          <path d="M9 21V12h6v9" fill="rgba(255,255,255,0.3)" />
-        </svg>
-      </div>
+      <img src="../site_officiel/assets/habitia.PNG"
+           alt="Habitia Immobilier"
+           style="height:48px; width:auto; display:block;" />
       Habitia Immobilier
     </a>
 
@@ -260,45 +260,116 @@ function statusClass($statut) {
 </main>
 
 <div id="modal-bien" class="modal-overlay hidden" aria-hidden="true">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-bien-title">
-    <button type="button" class="modal-close" aria-label="Fermer la fenêtre" onclick="fermerModal()">×</button>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" onclick="fermerModal()">×</button>
+
     <div class="modal-body">
+
+      <!-- Gauche : galerie -->
       <div class="modal-gallery">
         <div class="modal-main-photo" id="modal-main-photo"></div>
         <div class="modal-thumbnails" id="modal-thumbnails"></div>
       </div>
-      <div class="modal-details">
-        <div class="modal-meta">
-          <span class="badge badge-type" id="modal-type"></span>
-          <span class="status-badge" id="modal-statut"></span>
+
+      <!-- Droite : header fixe + onglets scrollables -->
+      <div class="modal-right-col">
+
+        <!-- Header fixe : méta, titre, prix -->
+        <div class="modal-right-header">
+          <div class="modal-meta">
+            <span class="badge badge-type" id="modal-type"></span>
+            <span class="status-badge" id="modal-statut"></span>
+          </div>
+          <h2 id="modal-bien-title"></h2>
+          <p class="modal-localisation" id="modal-localisation"></p>
+          <div class="modal-prix-bloc">
+            <span class="modal-prix-label">PRIX</span>
+            <p class="modal-prix" id="modal-prix"></p>
+          </div>
         </div>
-        <h2 id="modal-bien-title"></h2>
-        <p class="modal-localisation" id="modal-localisation"></p>
-        <p class="modal-prix" id="modal-prix"></p>
-        <p class="modal-description" id="modal-description"></p>
-        <a id="modal-whatsapp" class="btn whatsapp-btn" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+
+        <!-- Onglets -->
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="details">Détails</button>
+          <button class="modal-tab" data-tab="visite">Réserver une visite</button>
+          <button class="modal-tab" data-tab="commentaires">Commentaires</button>
+        </div>
+
+        <!-- Onglet Détails -->
+        <div class="modal-tab-panel active" id="tab-details">
+          <p class="modal-description" id="modal-description"></p>
+          <a id="modal-whatsapp" class="btn whatsapp-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="fill:white;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Contacter sur WhatsApp
+          </a>
+        </div>
+
+        <!-- Onglet Réservation -->
+        <div class="modal-tab-panel" id="tab-visite">
+          <form id="form-reservation" novalidate>
+            <input type="hidden" name="bien_id" id="resa-bien-id"/>
+            <div class="resa-row">
+              <div class="resa-field">
+                <label for="resa-nom">Nom complet *</label>
+                <input type="text" id="resa-nom" name="nom" placeholder="Kouadio Fréjus" required/>
+              </div>
+              <div class="resa-field">
+                <label for="resa-tel">Téléphone *</label>
+                <input type="tel" id="resa-tel" name="telephone" placeholder="+225 07 00 00 00" required/>
+              </div>
+            </div>
+            <div class="resa-row">
+              <div class="resa-field">
+                <label for="resa-email">Email *</label>
+                <input type="email" id="resa-email" name="email" placeholder="vous@email.com" required/>
+              </div>
+              <div class="resa-field">
+                <label for="resa-date">Date souhaitée *</label>
+                <input type="date" id="resa-date" name="date_visite" required/>
+              </div>
+            </div>
+            <div class="resa-field">
+              <label for="resa-message">Message (optionnel)</label>
+              <textarea id="resa-message" name="message" rows="3" placeholder="Précisez vos disponibilités…"></textarea>
+            </div>
+            <div id="resa-feedback" class="comment-feedback"></div>
+            <button type="submit" class="btn btn-primary resa-submit">
+              Confirmer la demande de visite
+            </button>
+          </form>
+        </div>
+
+        <!-- Onglet Commentaires -->
+        <div class="modal-tab-panel" id="tab-commentaires">
+          <div id="modal-comments-list" class="comment-list"></div>
+          <form id="comment-form" class="comment-form" novalidate>
+            <input type="hidden" name="bien_id" id="comment-bien-id"/>
+            <div class="resa-field">
+              <label for="comment-nom">Votre nom</label>
+              <input type="text" id="comment-nom" name="nom_visiteur" required/>
+            </div>
+            <div class="resa-field">
+              <label for="comment-message">Votre message</label>
+              <textarea id="comment-message" name="message" rows="3" required></textarea>
+            </div>
+            <div id="comment-feedback" class="comment-feedback"></div>
+            <button type="submit" class="btn btn-primary" style="font-size:.82rem;padding:.6rem 1.2rem;align-self:flex-start;">
+              Envoyer
+            </button>
+          </form>
+        </div>
+
       </div>
-      <section class="modal-comments">
-        <h3>Commentaires</h3>
-        <div id="modal-comments-list" class="comment-list"></div>
-        <form id="comment-form" class="comment-form" novalidate>
-          <input type="hidden" name="bien_id" id="comment-bien-id" />
-          <div class="form-row">
-            <label class="form-group">
-              <span>Votre nom</span>
-              <input type="text" name="nom_visiteur" id="comment-nom" required />
-            </label>
-          </div>
-          <div class="form-group">
-            <span>Votre message</span>
-            <textarea name="message" id="comment-message" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Envoyer le commentaire</button>
-          <div id="comment-feedback" class="comment-feedback"></div>
-        </form>
-      </section>
     </div>
   </div>
+</div>
+
+<div class="lightbox-overlay" id="lightbox-overlay">
+  <button class="lightbox-close" onclick="document.getElementById('lightbox-overlay').classList.remove('open')">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lb-prev">‹</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt=""/>
+  <button class="lightbox-nav lightbox-next" id="lb-next">›</button>
+  <span class="lightbox-counter" id="lb-counter"></span>
 </div>
 
 <script src="assets/js/catalogue.js"></script>
